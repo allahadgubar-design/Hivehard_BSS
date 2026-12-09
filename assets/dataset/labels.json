@@ -1,0 +1,497 @@
+{
+  "dataset": "hivemind-next-synthetic-v1",
+  "synthetic": true,
+  "resolution": [
+    960,
+    540
+  ],
+  "generated_by": "scripts/generate_dataset.py",
+  "anchors": [
+    "backpack_bar",
+    "honey_panel",
+    "hive_marker",
+    "field_marker",
+    "warning_banner",
+    "dialog_box"
+  ],
+  "frames": [
+    {
+      "file": "frames/frame_000.png",
+      "backpack_fill": 0.542,
+      "honey": 36105,
+      "tokens": [],
+      "expected": {
+        "backpack_bar": true,
+        "honey_panel": true,
+        "hive_marker": true,
+        "field_marker": false,
+        "warning_banner": false,
+        "dialog_box": false
+      }
+    },
+    {
+      "file": "frames/frame_001.png",
+      "backpack_fill": 0.24,
+      "honey": 97509,
+      "tokens": [
+        {
+          "class_name": "star_token",
+          "x": 0.365,
+          "y": 0.349
+        }
+      ],
+      "expected": {
+        "backpack_bar": true,
+        "honey_panel": true,
+        "hive_marker": false,
+        "field_marker": false,
+        "warning_banner": false,
+        "dialog_box": true
+      }
+    },
+    {
+      "file": "frames/frame_002.png",
+      "backpack_fill": 0.275,
+      "honey": 74052,
+      "tokens": [
+        {
+          "class_name": "potion_token",
+          "x": 0.456,
+          "y": 0.62
+        },
+        {
+          "class_name": "pollen_token",
+          "x": 0.655,
+          "y": 0.31
+        }
+      ],
+      "expected": {
+        "backpack_bar": true,
+        "honey_panel": true,
+        "hive_marker": false,
+        "field_marker": false,
+        "warning_banner": false,
+        "dialog_box": false
+      }
+    },
+    {
+      "file": "frames/frame_003.png",
+      "backpack_fill": 0.577,
+      "honey": 1028,
+      "tokens": [],
+      "expected": {
+        "backpack_bar": true,
+        "honey_panel": true,
+        "hive_marker": false,
+        "field_marker": false,
+        "warning_banner": false,
+        "dialog_box": true
+      }
+    },
+    {
+      "file": "frames/frame_004.png",
+      "backpack_fill": 0.582,
+      "honey": 10730,
+      "tokens": [
+        {
+          "class_name": "boost_token",
+          "x": 0.446,
+          "y": 0.62
+        },
+        {
+          "class_name": "potion_token",
+          "x": 0.702,
+          "y": 0.317
+        },
+        {
+          "class_name": "pollen_token",
+          "x": 0.39,
+          "y": 0.594
+        }
+      ],
+      "expected": {
+        "backpack_bar": true,
+        "honey_panel": true,
+        "hive_marker": false,
+        "field_marker": true,
+        "warning_banner": false,
+        "dialog_box": true
+      }
+    },
+    {
+      "file": "frames/frame_005.png",
+      "backpack_fill": 0.775,
+      "honey": 18556,
+      "tokens": [
+        {
+          "class_name": "star_token",
+          "x": 0.503,
+          "y": 0.437
+        },
+        {
+          "class_name": "boost_token",
+          "x": 0.613,
+          "y": 0.496
+        }
+      ],
+      "expected": {
+        "backpack_bar": true,
+        "honey_panel": true,
+        "hive_marker": false,
+        "field_marker": true,
+        "warning_banner": true,
+        "dialog_box": false
+      }
+    },
+    {
+      "file": "frames/frame_006.png",
+      "backpack_fill": 0.318,
+      "honey": 7065,
+      "tokens": [
+        {
+          "class_name": "boost_token",
+          "x": 0.31,
+          "y": 0.593
+        },
+        {
+          "class_name": "boost_token",
+          "x": 0.36,
+          "y": 0.434
+        }
+      ],
+      "expected": {
+        "backpack_bar": true,
+        "honey_panel": true,
+        "hive_marker": true,
+        "field_marker": false,
+        "warning_banner": false,
+        "dialog_box": false
+      }
+    },
+    {
+      "file": "frames/frame_007.png",
+      "backpack_fill": 0.08,
+      "honey": 28796,
+      "tokens": [
+        {
+          "class_name": "star_token",
+          "x": 0.685,
+          "y": 0.456
+        },
+        {
+          "class_name": "potion_token",
+          "x": 0.38,
+          "y": 0.413
+        }
+      ],
+      "expected": {
+        "backpack_bar": true,
+        "honey_panel": true,
+        "hive_marker": false,
+        "field_marker": true,
+        "warning_banner": false,
+        "dialog_box": false
+      }
+    },
+    {
+      "file": "frames/frame_008.png",
+      "backpack_fill": 0.803,
+      "honey": 77471,
+      "tokens": [],
+      "expected": {
+        "backpack_bar": true,
+        "honey_panel": true,
+        "hive_marker": true,
+        "field_marker": false,
+        "warning_banner": true,
+        "dialog_box": false
+      }
+    },
+    {
+      "file": "frames/frame_009.png",
+      "backpack_fill": 0.377,
+      "honey": 69067,
+      "tokens": [],
+      "expected": {
+        "backpack_bar": true,
+        "honey_panel": true,
+        "hive_marker": true,
+        "field_marker": false,
+        "warning_banner": true,
+        "dialog_box": false
+      }
+    },
+    {
+      "file": "frames/frame_010.png",
+      "backpack_fill": 0.111,
+      "honey": 14344,
+      "tokens": [
+        {
+          "class_name": "star_token",
+          "x": 0.525,
+          "y": 0.456
+        }
+      ],
+      "expected": {
+        "backpack_bar": true,
+        "honey_panel": true,
+        "hive_marker": false,
+        "field_marker": true,
+        "warning_banner": false,
+        "dialog_box": true
+      }
+    },
+    {
+      "file": "frames/frame_011.png",
+      "backpack_fill": 0.013,
+      "honey": 57044,
+      "tokens": [],
+      "expected": {
+        "backpack_bar": true,
+        "honey_panel": true,
+        "hive_marker": true,
+        "field_marker": false,
+        "warning_banner": false,
+        "dialog_box": true
+      }
+    },
+    {
+      "file": "frames/frame_012.png",
+      "backpack_fill": 0.673,
+      "honey": 63913,
+      "tokens": [],
+      "expected": {
+        "backpack_bar": true,
+        "honey_panel": true,
+        "hive_marker": true,
+        "field_marker": true,
+        "warning_banner": false,
+        "dialog_box": true
+      }
+    },
+    {
+      "file": "frames/frame_013.png",
+      "backpack_fill": 0.765,
+      "honey": 48505,
+      "tokens": [
+        {
+          "class_name": "potion_token",
+          "x": 0.714,
+          "y": 0.553
+        },
+        {
+          "class_name": "boost_token",
+          "x": 0.564,
+          "y": 0.513
+        },
+        {
+          "class_name": "star_token",
+          "x": 0.365,
+          "y": 0.621
+        }
+      ],
+      "expected": {
+        "backpack_bar": true,
+        "honey_panel": true,
+        "hive_marker": true,
+        "field_marker": false,
+        "warning_banner": false,
+        "dialog_box": true
+      }
+    },
+    {
+      "file": "frames/frame_014.png",
+      "backpack_fill": 0.733,
+      "honey": 65925,
+      "tokens": [],
+      "expected": {
+        "backpack_bar": true,
+        "honey_panel": true,
+        "hive_marker": false,
+        "field_marker": false,
+        "warning_banner": true,
+        "dialog_box": false
+      }
+    },
+    {
+      "file": "frames/frame_015.png",
+      "backpack_fill": 0.549,
+      "honey": 57299,
+      "tokens": [
+        {
+          "class_name": "pollen_token",
+          "x": 0.313,
+          "y": 0.548
+        },
+        {
+          "class_name": "pollen_token",
+          "x": 0.435,
+          "y": 0.374
+        },
+        {
+          "class_name": "boost_token",
+          "x": 0.446,
+          "y": 0.491
+        }
+      ],
+      "expected": {
+        "backpack_bar": true,
+        "honey_panel": true,
+        "hive_marker": false,
+        "field_marker": false,
+        "warning_banner": false,
+        "dialog_box": false
+      }
+    },
+    {
+      "file": "frames/frame_016.png",
+      "backpack_fill": 0.384,
+      "honey": 33289,
+      "tokens": [],
+      "expected": {
+        "backpack_bar": true,
+        "honey_panel": true,
+        "hive_marker": true,
+        "field_marker": true,
+        "warning_banner": false,
+        "dialog_box": false
+      }
+    },
+    {
+      "file": "frames/frame_017.png",
+      "backpack_fill": 0.387,
+      "honey": 5056,
+      "tokens": [],
+      "expected": {
+        "backpack_bar": true,
+        "honey_panel": true,
+        "hive_marker": false,
+        "field_marker": false,
+        "warning_banner": true,
+        "dialog_box": false
+      }
+    },
+    {
+      "file": "frames/frame_018.png",
+      "backpack_fill": 0.109,
+      "honey": 30094,
+      "tokens": [
+        {
+          "class_name": "potion_token",
+          "x": 0.646,
+          "y": 0.491
+        },
+        {
+          "class_name": "potion_token",
+          "x": 0.634,
+          "y": 0.39
+        },
+        {
+          "class_name": "star_token",
+          "x": 0.393,
+          "y": 0.508
+        }
+      ],
+      "expected": {
+        "backpack_bar": true,
+        "honey_panel": true,
+        "hive_marker": false,
+        "field_marker": true,
+        "warning_banner": true,
+        "dialog_box": true
+      }
+    },
+    {
+      "file": "frames/frame_019.png",
+      "backpack_fill": 0.663,
+      "honey": 74673,
+      "tokens": [
+        {
+          "class_name": "star_token",
+          "x": 0.344,
+          "y": 0.273
+        },
+        {
+          "class_name": "pollen_token",
+          "x": 0.418,
+          "y": 0.455
+        }
+      ],
+      "expected": {
+        "backpack_bar": true,
+        "honey_panel": true,
+        "hive_marker": true,
+        "field_marker": false,
+        "warning_banner": false,
+        "dialog_box": false
+      }
+    },
+    {
+      "file": "frames/frame_020.png",
+      "backpack_fill": 0.015,
+      "honey": 10204,
+      "tokens": [],
+      "expected": {
+        "backpack_bar": true,
+        "honey_panel": true,
+        "hive_marker": false,
+        "field_marker": true,
+        "warning_banner": false,
+        "dialog_box": false
+      }
+    },
+    {
+      "file": "frames/frame_021.png",
+      "backpack_fill": 0.921,
+      "honey": 18435,
+      "tokens": [],
+      "expected": {
+        "backpack_bar": true,
+        "honey_panel": true,
+        "hive_marker": false,
+        "field_marker": true,
+        "warning_banner": false,
+        "dialog_box": false
+      }
+    },
+    {
+      "file": "frames/frame_022.png",
+      "backpack_fill": 0.322,
+      "honey": 99273,
+      "tokens": [
+        {
+          "class_name": "potion_token",
+          "x": 0.337,
+          "y": 0.481
+        },
+        {
+          "class_name": "potion_token",
+          "x": 0.522,
+          "y": 0.422
+        }
+      ],
+      "expected": {
+        "backpack_bar": true,
+        "honey_panel": true,
+        "hive_marker": false,
+        "field_marker": false,
+        "warning_banner": true,
+        "dialog_box": false
+      }
+    },
+    {
+      "file": "frames/frame_023.png",
+      "backpack_fill": 0.268,
+      "honey": 67720,
+      "tokens": [],
+      "expected": {
+        "backpack_bar": true,
+        "honey_panel": true,
+        "hive_marker": true,
+        "field_marker": true,
+        "warning_banner": false,
+        "dialog_box": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+# Hivemind Next - pinned dependency lock (Prototype 0.1)
+#
+# These are the versions used to build and test the current prototype
+# (Python 3.11 sandbox; the Windows 3.12 target still needs a clean-VM pass).
+# Exact pins are intentionally conservative; the project must build and pass
+# its test-suite against these versions on a clean Windows 10/11 x64 machine.
+#
+# Install core + tests:
+#   python -m pip install -r requirements.lock
+# or, for a full desktop build:
+#   python -m pip install ".[gui,ocr,ml,local-ai,dev]"
+
+# --- Core (always required) ---
+numpy==2.4.6
+pydantic==2.14.4
+opencv-python-headless==5.1.0.95
+pyyaml==6.0.4
+psutil==7.2.2
+
+# --- GUI (desktop app on Windows) ---
+PySide6==6.12.1
+
+# --- OCR backend (Tesseract is the documented MVP default) ---
+pytesseract==0.3.13
+pillow==11.1.0
+
+# --- Local ML inference (object detection) ---
+onnxruntime==1.20.1
+
+# --- Local AI provider (Ollama / llama.cpp HTTP adapters) ---
+httpx==0.28.1
+
+# --- Dev / test ---
+pytest==9.2.0
+pytest-qt==4.4.0
+pytest-asyncio==1.5.0
+
+# --- Build / packaging (release engineering) ---
+build==1.6.1
+pyinstaller==6.22.3

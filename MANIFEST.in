@@ -1,0 +1,17 @@
+include LICENSE
+include README.md
+include CHANGELOG.md
+include SECURITY.md
+include PRIVACY.md
+include requirements.lock
+include pyproject.toml
+recursive-include src *.py
+recursive-include tests *.py
+recursive-include assets *
+recursive-include docs *.md
+recursive-include installer *
+recursive-include scripts *.py *.ps1
+recursive-include .github *.yml
+global-exclude __pycache__
+global-exclude *.py[cod]
+global-exclude .venv*

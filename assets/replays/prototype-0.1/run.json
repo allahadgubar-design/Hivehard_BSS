@@ -1,0 +1,8 @@
+{
+  "run_id": "7098f991-4b15-4f92-b841-99b31069bca4",
+  "description": "Synthetic gather cycle used by the replay regression suite.",
+  "synthetic": true,
+  "generated_by": "scripts/generate_replay_scenario.py",
+  "mode": "observe",
+  "session_id": "b5956530-711f-49f1-a9a2-21652bd17425"
+}

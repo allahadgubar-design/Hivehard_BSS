@@ -1,0 +1,83 @@
+name: Release artifacts
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python-artifacts:
+    name: Python sdist + wheel
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build
+        run: |
+          python -m pip install --upgrade pip build
+          python scripts/build_release.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: python-artifacts
+          path: dist/
+          if-no-files-found: error
+
+  windows-installer:
+    name: Windows installer
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.lock
+          python -m pip install -e ".[gui,ocr,ml,local-ai,dev,build]"
+      - name: Run tests
+        env:
+          QT_QPA_PLATFORM: offscreen
+          HMN_HEADLESS: "1"
+        run: python -m pytest -q
+      - name: Build wheel
+        run: python scripts/build_release.py
+      - name: Build PyInstaller bundle
+        run: python -m PyInstaller --noconfirm --clean installer\HivemindNext.spec
+      - name: Compile Inno Setup installer
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) {
+            $iscc = "${env:ProgramFiles}\Inno Setup 6\ISCC.exe"
+          }
+          if (-not (Test-Path $iscc)) {
+            throw "Inno Setup 6 (ISCC.exe) not found on the runner"
+          }
+          & $iscc installer\HivemindNext.iss
+      - name: Write Windows checksums
+        shell: pwsh
+        run: |
+          $files = @(
+            Get-ChildItem dist\installer\*.exe -ErrorAction SilentlyContinue
+            Get-ChildItem dist\*.whl -ErrorAction SilentlyContinue
+          )
+          $lines = $files | ForEach-Object {
+            "{0}  {1}" -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower(), $_.Name
+          }
+          $lines | Set-Content -Encoding UTF8 dist\SHA256SUMS-windows.txt
+          Get-Content dist\SHA256SUMS-windows.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-installer
+          path: |
+            dist/installer/*.exe
+            dist/*.whl
+            dist/SHA256SUMS-windows.txt
+          if-no-files-found: error
