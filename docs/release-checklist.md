@@ -28,9 +28,9 @@ runtime-verified here · ⛔ not done / blocked.
 
 ## Windows build and installer
 
-- ⚠️ PyInstaller spec and build script written; not executed here (Linux).
-- ⚠️ Inno Setup script written; installer not compiled here.
-- ⛔ Clean Windows 10/11 VM install test — pending.
+- ✅ PyInstaller bundle built by the release workflow on Windows.
+- ✅ Inno Setup installer compiled by the release workflow on Windows.
+- ⛔ Clean Windows 10/11 VM install test — pending (artifact built, not installed).
 - ⛔ Upgrade/uninstall/settings-preservation test — pending.
 - ⛔ Installer code signing — no certificate.
 - ⛔ Windows Graphics Capture — not implemented (BitBlt fallback).

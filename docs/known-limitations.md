@@ -16,10 +16,10 @@ are hidden behind fake success paths.
 3. **The GUI could not be launched in the sandbox** because `libGL` is absent.
    All GUI modules compile; a display-equipped machine (Windows) must run the
    smoke test and manual UI checks.
-4. **The installer was not built or tested here.** `installer/HivemindNext.iss`,
-   `installer/HivemindNext.spec` and `scripts/build_windows.ps1` are provided;
-   the `.exe` must be produced on Windows and tested on a clean Windows 10/11 VM
-   (install, upgrade, uninstall, settings preservation).
+4. **The installer is built by CI but not install-tested.** The release workflow
+   compiles `HivemindNext-0.1.0-setup.exe` on a Windows runner, but it has not
+   been installed on a clean Windows 10/11 VM (install, upgrade, uninstall,
+   settings preservation). Treat it as an untested artifact.
 5. **No code signing.** The release has no Authenticode certificate. Users must
    verify SHA-256 checksums and treat SmartScreen warnings accordingly. A signed
    installer and signed updates are required before a public stable release.

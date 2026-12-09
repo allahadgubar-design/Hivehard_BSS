@@ -67,9 +67,9 @@ and are listed as gaps rather than claimed as controls.
    capture/input/hotkey code compiles but was not executed on Windows here. A
    real-machine spike must verify focus semantics, SendInput, hotkey delivery and
    capture compatibility.
-2. **Installer not built/tested here.** Inno Setup and PyInstaller scripts are
-   provided but not run. Install, upgrade, uninstall and settings-preservation
-   tests remain pending on a clean VM.
+2. **Installer built by CI but not install-tested.** The release workflow
+   compiles the installer on a Windows runner. Install, upgrade, uninstall and
+   settings-preservation tests remain pending on a clean VM.
 3. **No code signing.** The installer is unsigned; checksum verification is the
    only integrity control in this release. A signed installer and signed updates
    are required for a stable public release.

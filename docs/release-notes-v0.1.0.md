@@ -38,11 +38,12 @@ the remaining game/integration modules are still outstanding. See
 | `hivemind_next-0.1.0-py3-none-any.whl` | Python package (install with pip) |
 | `hivemind_next-0.1.0.tar.gz` | Source distribution |
 | `SHA256SUMS.txt` | SHA-256 checksums for the Python artifacts |
-| `HivemindNext-0.1.0-setup.exe` | Windows per-user installer (when built on Windows) |
+| `HivemindNext-0.1.0-setup.exe` | Windows per-user installer (built by the release workflow on a Windows runner) |
 
-The Windows installer is built from `installer/HivemindNext.iss` on Windows; it
-is not produced in the Linux release environment. Build it with
-`scripts/build_windows.ps1` and verify its checksum.
+The Windows installer is built automatically by the release workflow on a
+`windows-latest` runner from `installer/HivemindNext.iss`. It has not been
+installed on a clean Windows 10/11 VM in this release; verify its checksum and
+test it before production use.
 
 ## Install
 
