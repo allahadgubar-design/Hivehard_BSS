@@ -44,9 +44,10 @@ the remaining game/integration modules are still outstanding. See
 All artifacts are built by the release workflow (Python package on
 `ubuntu-latest`, installer on `windows-latest` from `installer/HivemindNext.iss`)
 and attached to the GitHub release. The workflow downloads the published assets
-back and verifies them against both checksum files before it reports success. It has not been
-installed on a clean Windows 10/11 VM in this release; verify its checksum and
-test it before production use.
+back and verifies them against both checksum files before it reports success.
+
+The Windows installer has **not** been installed on a clean Windows 10/11 VM for
+this release; verify its checksum and test it before production use.
 
 ## Install
 
