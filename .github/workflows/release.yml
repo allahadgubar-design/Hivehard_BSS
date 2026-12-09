@@ -15,6 +15,18 @@ permissions:
   contents: read
 
 jobs:
+  check-permissions:
+    name: Check token permissions
+    runs-on: ubuntu-latest
+    permissions: write-all
+    steps:
+      - name: Inspect token
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh api "repos/$GH_REPO" --jq '.permissions' | sed 's/^/::notice::/'
+
   python-artifacts:
     name: Python sdist + wheel
     runs-on: ubuntu-latest
