@@ -39,9 +39,12 @@ the remaining game/integration modules are still outstanding. See
 | `hivemind_next-0.1.0.tar.gz` | Source distribution |
 | `SHA256SUMS.txt` | SHA-256 checksums for the Python artifacts |
 | `HivemindNext-0.1.0-setup.exe` | Windows per-user installer (built by the release workflow on a Windows runner) |
+| `SHA256SUMS-windows.txt` | SHA-256 checksum for the Windows installer |
 
-The Windows installer is built automatically by the release workflow on a
-`windows-latest` runner from `installer/HivemindNext.iss`. It has not been
+All artifacts are built by the release workflow (Python package on
+`ubuntu-latest`, installer on `windows-latest` from `installer/HivemindNext.iss`)
+and attached to the GitHub release. The workflow downloads the published assets
+back and verifies them against both checksum files before it reports success. It has not been
 installed on a clean Windows 10/11 VM in this release; verify its checksum and
 test it before production use.
 
@@ -49,8 +52,9 @@ test it before production use.
 
 ### Windows
 
-1. Download the installer and `SHA256SUMS.txt`.
-2. Verify: `Get-FileHash .\HivemindNext-0.1.0-setup.exe -Algorithm SHA256`.
+1. Download the installer and `SHA256SUMS-windows.txt`.
+2. Verify: `Get-FileHash .\HivemindNext-0.1.0-setup.exe -Algorithm SHA256` and
+   compare it with the value in `SHA256SUMS-windows.txt`.
 3. Run the installer (per-user, no administrator rights).
 4. Launch **Hivemind Next**, start Roblox, and confirm the window appears on the
    Dashboard.

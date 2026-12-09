@@ -8,9 +8,11 @@ This repository contains **Hivemind Next 0.1.0**, the packaged **Prototype 0.1**
 vertical slice (see [`docs/prototype-0.1.md`](docs/prototype-0.1.md)). It proves
 the architecture end-to-end before the full feature set is layered on top.
 
-> **Release status:** the Python package is built and tested; the Windows
-> installer is built from `installer/HivemindNext.iss` on Windows and must be
-> verified on a clean Windows 10/11 VM. See
+> **Release status:** [v0.1.0](https://github.com/allahadgubar-design/Hivehard_BSS/releases/tag/v0.1.0)
+> is published with the Python package, the Windows installer and checksum files;
+> the release workflow builds both on their native runners and verifies the
+> published assets against the checksums. The installer is unsigned and still
+> needs a clean Windows 10/11 VM pass. See
 > [`docs/known-limitations.md`](docs/known-limitations.md).
 
 ## Status
@@ -27,7 +29,7 @@ the architecture end-to-end before the full feature set is layered on top.
 | Committed synthetic vision dataset + regression test | ✅ |
 | Privacy controls (cloud off, redaction, delete local history) | ✅ |
 | Cross-platform unit / security / replay / safety / integration tests | ✅ 107 passed, 1 skipped |
-| Windows installer build scripts (PyInstaller + Inno Setup) | ⚠️ provided; build/test on Windows |
+| Windows installer build (PyInstaller + Inno Setup, CI on `windows-latest`) | ✅ built and attached |
 | Real Roblox validation, installer VM tests, code signing | ⛔ pending |
 
 ## Measured results (0.1.0)
@@ -51,7 +53,7 @@ Measured on the deterministic synthetic frame set (reproduce with
 
 Download `HivemindNext-0.1.0-setup.exe` from the
 [Releases](https://github.com/allahadgubar-design/Hivehard_BSS/releases) page,
-verify its SHA-256 against `SHA256SUMS.txt`, and run it. The installer is
+verify its SHA-256 against `SHA256SUMS-windows.txt`, and run it. The installer is
 per-user and does not require administrator rights. The app starts in
 **Observe** mode; **Automate** requires an explicit confirmation and `F12` is
 always the emergency stop.

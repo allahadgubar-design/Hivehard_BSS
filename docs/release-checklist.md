@@ -51,9 +51,11 @@ runtime-verified here · ⛔ not done / blocked.
 - ✅ Python sdist/wheel build script.
 - ✅ SHA-256 checksum generation.
 - ✅ GitHub release notes prepared.
-- ⚠️ GitHub release created from the `arena/95d5361e-hivehard-bss` branch.
-- ⛔ Windows installer asset attached (must be built on Windows).
-- ⛔ Signed installer asset attached.
+- ✅ GitHub release `v0.1.0` published with all artifacts attached.
+- ✅ Windows installer asset attached (built on a `windows-latest` runner).
+- ✅ Published assets downloaded back by the workflow and verified against
+  `SHA256SUMS.txt` / `SHA256SUMS-windows.txt`.
+- ⛔ Signed installer asset attached (no code-signing certificate).
 
 ## Post-release
 
