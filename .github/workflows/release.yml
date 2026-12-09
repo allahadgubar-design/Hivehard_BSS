@@ -107,6 +107,7 @@ jobs:
       - name: Upload to existing release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
           RELEASE_TAG: ${{ inputs.release_tag || github.ref_name }}
         run: |
           echo "::notice::publishing to release $RELEASE_TAG"
