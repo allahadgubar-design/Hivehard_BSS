@@ -36,13 +36,10 @@ jobs:
           HMN_HEADLESS: "1"
         run: |
           set -o pipefail
-          python -m pytest -q --tb=line 2>&1 | tee pytest.log
+          python -m pytest -q --tb=short -ra 2>&1 | tee pytest.log
           status=${PIPESTATUS[0]}
           if [ "$status" -ne 0 ]; then
-            grep -E '^(FAILED|ERROR) ' pytest.log | head -20 | while read -r line; do
-              echo "::error::$line"
-            done
-            echo "::error::pytest failed; inspect the job log"
+            head -60 pytest.log | sed 's/^/::error::/'
           fi
           exit "$status"
 
