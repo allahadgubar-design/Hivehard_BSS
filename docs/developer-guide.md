@@ -6,7 +6,7 @@
 python -m venv .venv
 . .venv/bin/activate            # Windows: .venv\Scripts\Activate.ps1
 pip install -r requirements.lock
-pip install -e ".[dev]"         # add [gui,ocr,ml,local-ai] for the full app
+pip install -e ".[dev]"         # add [gui,gui-test,ocr,ml,local-ai] for the full app
 python -m pytest
 ```
 

@@ -61,8 +61,12 @@ local-ai = [
 # Dev / test
 dev = [
     "pytest>=8.0,<10",
-    "pytest-qt>=4.4,<5",
     "pytest-asyncio>=0.23,<2",
+]
+# GUI tests need a Qt binding; keep pytest-qt out of the base dev extra so a
+# headless CI runner without PySide6 can still collect and run the suite.
+gui-test = [
+    "pytest-qt>=4.4,<5",
 ]
 # Release / installer build
 build = [
