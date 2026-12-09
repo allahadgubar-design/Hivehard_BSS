@@ -37,6 +37,7 @@ def main() -> int:
     cfg.vision.ocr_backend = "template"
     app = Application(cfg, backend="headless", record_replay=True)
     app.recorder.run_id = RUN_ID
+    app.recorder.meta["run_id"] = RUN_ID
     app.recorder.set_meta(
         description="Synthetic gather cycle used by the replay regression suite.",
         synthetic=True,

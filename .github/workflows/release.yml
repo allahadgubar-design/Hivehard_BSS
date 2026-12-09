@@ -113,8 +113,13 @@ jobs:
             echo "Release $RELEASE_TAG does not exist; create it before publishing." >&2
             exit 1
           fi
-          gh release upload "$RELEASE_TAG" \
-            dist/python/*.whl dist/python/*.tar.gz dist/python/SHA256SUMS.txt \
-            dist/windows/*.exe dist/windows/*.whl dist/windows/SHA256SUMS-windows.txt \
-            --clobber
+          files=$(find dist/python dist/windows -type f \
+            \( -name '*.whl' -o -name '*.tar.gz' -o -name '*.exe' -o -name 'SHA256SUMS*.txt' \))
+          if [ -z "$files" ]; then
+            echo "No release files found" >&2
+            exit 1
+          fi
+          echo "$files"
+          # shellcheck disable=SC2086
+          gh release upload "$RELEASE_TAG" $files --clobber
           echo "Attached artifacts to $RELEASE_TAG"
