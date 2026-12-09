@@ -1,0 +1,18 @@
+name: Debug permissions
+
+on:
+  workflow_dispatch:
+
+permissions: write-all
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Inspect token
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh api "repos/$GH_REPO" --jq '.permissions' | sed 's/^/::notice::/'
+          gh auth status 2>&1 | sed 's/^/::notice::/'
