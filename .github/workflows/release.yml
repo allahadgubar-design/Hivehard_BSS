@@ -109,17 +109,23 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RELEASE_TAG: ${{ inputs.release_tag || github.ref_name }}
         run: |
-          if ! gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
-            echo "Release $RELEASE_TAG does not exist; create it before publishing." >&2
+          echo "::notice::publishing to release $RELEASE_TAG"
+          if ! view_out=$(gh release view "$RELEASE_TAG" --json name,url 2>&1); then
+            echo "$view_out" | sed 's/^/::error::/'
             exit 1
           fi
+          echo "::notice::$view_out"
           files=$(find dist/python dist/windows -type f \
             \( -name '*.whl' -o -name '*.tar.gz' -o -name '*.exe' -o -name 'SHA256SUMS*.txt' \))
           if [ -z "$files" ]; then
-            echo "No release files found" >&2
+            echo "::error::No release files found"
             exit 1
           fi
-          echo "$files"
+          echo "$files" | sed 's/^/::notice::/'
           # shellcheck disable=SC2086
-          gh release upload "$RELEASE_TAG" $files --clobber
+          if ! upload_out=$(gh release upload "$RELEASE_TAG" $files --clobber 2>&1); then
+            echo "$upload_out" | sed 's/^/::error::/'
+            exit 1
+          fi
+          echo "$upload_out" | sed 's/^/::notice::/'
           echo "Attached artifacts to $RELEASE_TAG"
