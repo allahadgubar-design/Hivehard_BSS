@@ -15,6 +15,53 @@ permissions:
   contents: read
 
 jobs:
+  debug-upload:
+    name: Diagnose release upload
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    permissions:
+      contents: write
+    steps:
+      - name: Probe token and release endpoints
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ inputs.release_tag || github.ref_name }}
+        run: |
+          set +e
+          echo "probe" > probe.txt
+
+          rel_json=$(gh api "repos/$GH_REPO/releases/tags/$RELEASE_TAG" 2>&1)
+          echo "$rel_json" | head -c 600 | sed 's/^/::notice::release /'
+          id=$(echo "$rel_json" | jq -r '.id' 2>/dev/null)
+          echo "::notice::release id=$id"
+
+          patch=$(gh api -i -X PATCH "repos/$GH_REPO/releases/$id" \
+            -f name="Hivemind Next v0.1.0 — Prototype Release" 2>&1 | head -1)
+          echo "::notice::PATCH release (write probe) -> $patch"
+
+          up=$(gh api -i -X POST \
+            "https://uploads.github.com/repos/$GH_REPO/releases/$id/assets?name=probe.txt" \
+            --input probe.txt 2>&1 | head -1)
+          echo "::notice::direct upload to target release -> $up"
+
+          ptag="probe-$(date +%s)"
+          cout=$(gh api -X POST "repos/$GH_REPO/releases" \
+            -f tag_name="$ptag" -f name="$ptag" -f body="upload probe" 2>&1)
+          pid=$(echo "$cout" | jq -r '.id' 2>/dev/null)
+          echo "::notice::created probe release $ptag id=$pid"
+
+          pup=$(gh api -i -X POST \
+            "https://uploads.github.com/repos/$GH_REPO/releases/$pid/assets?name=probe.txt" \
+            --input probe.txt 2>&1 | head -1)
+          echo "::notice::upload to probe release -> $pup"
+
+          gh api -X DELETE "repos/$GH_REPO/releases/$pid" >/dev/null 2>&1
+          gh api -X DELETE "repos/$GH_REPO/git/refs/tags/$ptag" >/dev/null 2>&1
+
+          gup=$(gh release upload "$RELEASE_TAG" probe.txt --clobber 2>&1)
+          echo "::notice::gh release upload to target -> $gup"
+
   python-artifacts:
     name: Python sdist + wheel
     runs-on: ubuntu-latest
